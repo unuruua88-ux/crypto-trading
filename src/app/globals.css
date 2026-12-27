@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 13, 17, 23;
+  --background-end-rgb: 22, 27, 34;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #161b22;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
+
+/* Glow effects */
+.glow-green {
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+.glow-red {
+  box-shadow: 0 0 20px rgba(255, 71, 87, 0.3);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+/* Card styles */
+.card {
+  @apply bg-dark-800 border border-dark-600 rounded-xl p-4 md:p-6;
+}
+
+.card-hover {
+  @apply card transition-all duration-300 hover:border-dark-500 hover:shadow-lg;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-accent-blue hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200;
+}
+
+.btn-success {
+  @apply bg-accent-green hover:bg-green-500 text-dark-900 font-semibold py-2 px-4 rounded-lg transition-all duration-200;
+}
+
+.btn-danger {
+  @apply bg-accent-red hover:bg-red-500 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-200;
+}
+
+/* Input styles */
+.input-dark {
+  @apply bg-dark-700 border border-dark-600 rounded-lg px-4 py-2 text-white placeholder-dark-400 focus:outline-none focus:border-accent-blue transition-colors;
+}
+
+/* Price colors */
+.price-up {
+  @apply text-accent-green;
+}
+
+.price-down {
+  @apply text-accent-red;
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out;
+}
+
+/* TradingView widget container */
+.tradingview-widget-container {
+  @apply w-full h-full;
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-gradient-to-r from-accent-green via-accent-blue to-accent-purple bg-clip-text text-transparent;
+}
+
+/* Mobile responsive utilities */
+@media (max-width: 640px) {
+  .card {
+    @apply rounded-lg;
+  }
+
+  .btn-primary,
+  .btn-success,
+  .btn-danger {
+    @apply py-2.5 px-3 text-sm;
+  }
+
+  .input-dark {
+    @apply py-2.5 text-sm;
+  }
+}
+
+/* Hide scrollbar on mobile for horizontal scroll */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area for mobile devices */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tree:*)",
+      "Bash(npm install)",
+      "Bash(npm run dev:*)",
+      "Bash(timeout:*)",
+      "Bash(npx next dev:*)",
+      "Bash(start cmd /k \"npm run dev\")",
+      "Bash(powershell -Command \"Start-Sleep -Seconds 8; Test-NetConnection -ComputerName localhost -Port 3000\")",
+      "Bash(dir:*)",
+      "Bash(npx next --version)",
+      "Bash(npx next build:*)",
+      "Bash(powershell -Command:*)",
+      "Bash(start /B cmd /c \"npm run dev\")",
+      "Bash(curl:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

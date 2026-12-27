@@ -1,0 +1,14 @@
+{
+  "project_id": "crypto-trading",
+  "auth": {
+    "site_url": "http://localhost:3000",
+    "additional_redirect_urls": ["http://localhost:3000/auth/callback"],
+    "external": {
+      "google": {
+        "enabled": true,
+        "client_id": "env(GOOGLE_CLIENT_ID)",
+        "secret": "env(GOOGLE_CLIENT_SECRET)"
+      }
+    }
+  }
+}
