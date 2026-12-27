@@ -41,9 +41,9 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    // Binance Klines API endpoint (public, no API key needed)
+    // Public market-data host: api.binance.com refuses some server locations
     const response = await fetch(
-      `https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${interval}&limit=${limit}`,
+      `https://data-api.binance.vision/api/v3/klines?symbol=${symbol}&interval=${interval}&limit=${limit}`,
       {
         headers: {
           Accept: 'application/json',
