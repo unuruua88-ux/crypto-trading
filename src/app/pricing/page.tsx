@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from 'react'
 import { useAuth } from '@/components/providers/AuthProvider'
 import { useSearchParams } from 'next/navigation'
+import { createClient } from '@/lib/supabase/client'
 import { loadStripe } from '@stripe/stripe-js'
 import { Check, X, Zap, Crown, Loader2, CheckCircle, XCircle } from 'lucide-react'
 
@@ -47,6 +48,30 @@ function PricingContent() {
   const [loading, setLoading] = useState<string | null>(null)
   const [showSuccess, setShowSuccess] = useState(false)
   const [showCanceled, setShowCanceled] = useState(false)
+  const [isPro, setIsPro] = useState(false)
+  const userId = user?.id
+  const justPaid = searchParams.get('success') === 'true'
+
+  useEffect(() => {
+    setIsPro(false)
+    if (!userId) return
+
+    let stopped = false
+    const checkPlan = async (triesLeft: number) => {
+      const { data } = await createClient()
+        .from('subscriptions').select('plan, status').eq('user_id', userId).maybeSingle()
+      if (stopped) return
+      if (data?.plan === 'pro' && data.status === 'active') {
+        setIsPro(true)
+      } else if (triesLeft > 0) {
+        // Stripe's confirmation can arrive a few seconds after the redirect
+        setTimeout(() => { if (!stopped) checkPlan(triesLeft - 1) }, 2000)
+      }
+    }
+    checkPlan(justPaid ? 5 : 0)
+
+    return () => { stopped = true }
+  }, [userId, justPaid])
 
   useEffect(() => {
     if (searchParams.get('success') === 'true') {
@@ -176,7 +201,7 @@ function PricingContent() {
             disabled
             className="w-full py-3 px-4 bg-dark-700 text-dark-400 rounded-xl font-semibold mb-6 cursor-not-allowed"
           >
-            Current Plan
+            {isPro ? 'Included in Pro' : 'Current Plan'}
           </button>
 
           <div className="space-y-3">
@@ -229,10 +254,19 @@ function PricingContent() {
 
           <button
             onClick={() => handleSubscribe('pro')}
-            disabled={loading === 'pro'}
-            className="w-full py-3 px-4 bg-gradient-to-r from-accent-blue to-accent-purple text-white rounded-xl font-semibold mb-6 hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+            disabled={isPro || loading === 'pro'}
+            className={`w-full py-3 px-4 rounded-xl font-semibold mb-6 flex items-center justify-center gap-2 ${
+              isPro
+                ? 'bg-accent-green/20 text-accent-green cursor-default'
+                : 'bg-gradient-to-r from-accent-blue to-accent-purple text-white hover:opacity-90 transition-opacity'
+            }`}
           >
-            {loading === 'pro' ? (
+            {isPro ? (
+              <>
+                <CheckCircle className="w-5 h-5" />
+                Current Plan
+              </>
+            ) : loading === 'pro' ? (
               <>
                 <Loader2 className="w-5 h-5 animate-spin" />
                 Processing...
